@@ -9,6 +9,11 @@
   const DATA_URL = "./data/dashboard.json";
   const MEMO_KEY = "jarvis.memo.v1";
 
+  /* PIN 잠금: 화면에는 평문 PIN 대신 SHA-256 해시만 둔다 */
+  const PIN_HASH = "e25f201f9014599e00073db598a2603a9c05766965336d9b9c68c3d4081ee9a3";
+  const UNLOCK_KEY = "jarvis.unlock.v1";
+  const UNLOCK_MS = 7 * 24 * 60 * 60 * 1000;
+
   const $ = (sel, root) => (root || document).querySelector(sel);
   const el = (id) => document.getElementById(id);
 
@@ -101,6 +106,150 @@
     node.classList.add("show");
     window.clearTimeout(toast._t);
     toast._t = window.setTimeout(() => node.classList.remove("show"), 2000);
+  }
+
+  /* ---------------- lock ---------------- */
+
+  const lock = { buffer: "", busy: false, started: false };
+
+  function readUnlockUntil() {
+    try {
+      return parseInt(localStorage.getItem(UNLOCK_KEY), 10) || 0;
+    } catch (e) {
+      return 0;
+    }
+  }
+
+  function isUnlocked() {
+    return readUnlockUntil() > Date.now();
+  }
+
+  function setUnlocked(on) {
+    try {
+      if (on) localStorage.setItem(UNLOCK_KEY, String(Date.now() + UNLOCK_MS));
+      else localStorage.removeItem(UNLOCK_KEY);
+    } catch (e) {
+      /* 저장 못 해도 이번 방문은 그대로 쓴다 */
+    }
+    document.documentElement.classList.toggle("unlocked", !!on);
+  }
+
+  function sha256Hex(text) {
+    const bytes = new TextEncoder().encode(text);
+    return crypto.subtle.digest("SHA-256", bytes).then((digest) => {
+      return Array.prototype.map
+        .call(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    });
+  }
+
+  function lockMessage(message) {
+    const node = el("lockError");
+    if (node) node.textContent = message || "";
+  }
+
+  function renderSlots() {
+    document.querySelectorAll("#pinSlots .pin-slot").forEach((slot, i) => {
+      slot.classList.toggle("filled", i < lock.buffer.length);
+    });
+  }
+
+  function shakeLock() {
+    const panel = $(".lock-inner");
+    if (!panel) return;
+    panel.classList.remove("shake");
+    void panel.offsetWidth;
+    panel.classList.add("shake");
+  }
+
+  function showLock() {
+    document.documentElement.classList.remove("unlocked");
+    lock.buffer = "";
+    lock.busy = false;
+    lockMessage("");
+    renderSlots();
+    window.scrollTo(0, 0);
+  }
+
+  function submitPin() {
+    if (!window.crypto || !window.crypto.subtle) {
+      lockMessage("이 브라우저에서는 잠금을 확인할 수 없어요 (https로 열어 주세요)");
+      lock.busy = false;
+      return;
+    }
+    const entered = lock.buffer;
+    sha256Hex(entered)
+      .then((hash) => {
+        if (hash === PIN_HASH) {
+          lock.busy = false;
+          setUnlocked(true);
+          lock.buffer = "";
+          lockMessage("");
+          renderSlots();
+          startApp();
+        } else {
+          shakeLock();
+          lockMessage("PIN이 맞지 않아요");
+          window.setTimeout(() => {
+            lock.buffer = "";
+            renderSlots();
+            lock.busy = false;
+          }, 360);
+        }
+      })
+      .catch(() => {
+        lockMessage("잠금 확인 중 문제가 생겼어요");
+        lock.busy = false;
+      });
+  }
+
+  function pressKey(key) {
+    if (lock.busy) return;
+    if (key === "back") {
+      lock.buffer = lock.buffer.slice(0, -1);
+      lockMessage("");
+      renderSlots();
+      return;
+    }
+    if (!/^[0-9]$/.test(key)) return;
+    if (lock.buffer.length >= 4) return;
+    lock.buffer += key;
+    lockMessage("");
+    renderSlots();
+    if (lock.buffer.length === 4) {
+      lock.busy = true;
+      window.setTimeout(submitPin, 110);
+    }
+  }
+
+  function initLock() {
+    const keypad = el("keypad");
+    if (keypad) {
+      keypad.addEventListener("click", (event) => {
+        const btn = event.target.closest(".key");
+        if (!btn || !btn.dataset.key) return;
+        pressKey(btn.dataset.key);
+      });
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (isUnlocked()) return;
+      if (/^[0-9]$/.test(event.key)) {
+        pressKey(event.key);
+        event.preventDefault();
+      } else if (event.key === "Backspace") {
+        pressKey("back");
+        event.preventDefault();
+      }
+    });
+
+    const lockBtn = el("lockBtn");
+    if (lockBtn) {
+      lockBtn.addEventListener("click", () => {
+        setUnlocked(false);
+        showLock();
+      });
+    }
   }
 
   function showBanner(message) {
@@ -701,7 +850,9 @@
     });
   }
 
-  function boot() {
+  function startApp() {
+    if (lock.started) return;
+    lock.started = true;
     renderSkeleton();
     loadMemos();
     renderMemos();
@@ -712,6 +863,16 @@
     initServiceWorker();
     renderHeader();
     loadData({});
+  }
+
+  function boot() {
+    initLock();
+    if (isUnlocked()) {
+      document.documentElement.classList.add("unlocked");
+      startApp();
+    } else {
+      document.documentElement.classList.remove("unlocked");
+    }
   }
 
   if (document.readyState === "loading") {

@@ -4,7 +4,7 @@
    - data/dashboard.json: 네트워크 우선 (항상 최신 데이터)
    ========================================================== */
 
-const VERSION = "jarvis-v1";
+const VERSION = "jarvis-v2";
 const STATIC_CACHE = VERSION + "-static";
 const DATA_CACHE = VERSION + "-data";
 
