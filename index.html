@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>자비스 대시보드</title>
+<meta name="description" content="민수님의 하루를 한 화면에 — 일정, 청약, 포트폴리오 신호, 메모." />
+<meta name="theme-color" content="#0B0F19" />
+<meta name="color-scheme" content="dark" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="자비스" />
+<meta name="format-detection" content="telephone=no" />
+<link rel="manifest" href="./manifest.webmanifest" />
+<link rel="icon" href="./icons/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+<div class="app" id="app">
+  <div class="ambient" aria-hidden="true">
+    <span class="glow glow-a"></span>
+    <span class="glow glow-b"></span>
+  </div>
+
+  <header class="header">
+    <div class="header-bar">
+      <div class="brand">
+        <span class="brand-pulse" aria-hidden="true"></span>
+        <span class="brand-name">JARVIS</span>
+      </div>
+      <div class="header-actions">
+        <span class="live-dot" id="liveDot" title="데이터 연결됨"></span>
+        <button class="icon-btn" id="refreshBtn" type="button" aria-label="새로고침" title="새로고침">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12a9 9 0 1 1-3.2-6.9" /><path d="M21 3v5.5h-5.5" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <h1 class="greeting">
+      안녕하세요, <span class="name">민수님</span>
+    </h1>
+    <p class="subline">
+      <span id="todayLabel">오늘</span>
+      <span class="dot-sep">·</span>
+      <span id="clockLabel">--:--</span>
+      <span class="dot-sep">·</span>
+      <span class="updated" id="updatedAt">불러오는 중</span>
+    </p>
+
+    <button class="weather-card" id="weatherCard" type="button" aria-label="평택 고덕 날씨 자세히">
+      <div class="weather-main">
+        <span class="weather-icon" id="weatherIcon" aria-hidden="true">🌬️</span>
+        <div class="weather-temp">
+          <span class="temp-value"><span id="weatherTemp">–</span><small>°</small></span>
+          <span class="temp-meta" id="weatherMeta">체감 –</span>
+        </div>
+      </div>
+      <div class="weather-side">
+        <span class="weather-place" id="weatherPlace">평택 고덕</span>
+        <span class="weather-detail" id="weatherDetail">–</span>
+        <span class="air-badge" id="airBadge">미세먼지 –</span>
+      </div>
+    </button>
+    <p class="weather-note" id="weatherNote"></p>
+  </header>
+
+  <main class="main">
+    <section class="section" id="briefing" data-nav="briefing" aria-labelledby="briefingTitle">
+      <div class="hero-card">
+        <div class="hero-top">
+          <span class="hero-kicker">
+            <svg class="spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/></svg> 오늘의 브리핑
+          </span>
+          <span class="hero-date" id="heroDate"></span>
+        </div>
+        <h2 class="hero-title" id="briefingTitle">불러오는 중…</h2>
+        <ul class="hero-list" id="briefingList"></ul>
+      </div>
+    </section>
+
+    <section class="section" id="schedule" data-nav="schedule" aria-labelledby="scheduleTitle">
+      <div class="section-head">
+        <h2 id="scheduleTitle"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg> 다가오는 일정</h2>
+        <span class="section-count" id="scheduleCount"></span>
+      </div>
+      <div class="timeline" id="scheduleList"></div>
+    </section>
+
+    <section class="section" id="cheongyak" data-nav="cheongyak" aria-labelledby="cheongyakTitle">
+      <div class="section-head">
+        <h2 id="cheongyakTitle"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.4L12 4l8 6.4V19a1.5 1.5 0 0 1-1.5 1.5H15V14H9v6.5H5.5A1.5 1.5 0 0 1 4 19z"/></svg> 청약 트래커</h2>
+        <a class="head-link" href="https://sis00337.github.io/cheongyak-ddak/" target="_blank" rel="noopener">청약딱 ↗</a>
+      </div>
+
+      <div class="stat-strip">
+        <div class="stat">
+          <span class="stat-value" id="cyActive">–</span>
+          <span class="stat-label">활성 공고</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat">
+          <span class="stat-value" id="cyRegions">–</span>
+          <span class="stat-label">개 시도</span>
+        </div>
+        <div class="stat-divider" aria-hidden="true"></div>
+        <div class="stat">
+          <span class="stat-value" id="cyWaiting">–</span>
+          <span class="stat-label">발표 대기</span>
+        </div>
+      </div>
+
+      <h3 class="group-title"><span class="group-dot amber"></span>발표 대기</h3>
+      <div class="card-list" id="cyWaitingList"></div>
+
+      <h3 class="group-title"><span class="group-dot cyan"></span>1순위 접수 예정</h3>
+      <div class="card-list" id="cyUpcomingList"></div>
+    </section>
+
+    <section class="section" id="portfolio" data-nav="portfolio" aria-labelledby="portfolioTitle">
+      <div class="section-head">
+        <h2 id="portfolioTitle"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v15.5a.5.5 0 0 0 .5.5H20"/><path d="M7.5 15.5l3.8-4.6 3 2.6 4.7-6"/></svg> 매수 감시</h2>
+        <span class="section-count" id="pfAsOf"></span>
+      </div>
+
+      <div class="pf-summary" id="pfSummary"></div>
+
+      <div class="pf-group hold">
+        <div class="pf-group-head">
+          <span class="pill hold">유지 <b id="pfHoldCount">0</b></span>
+          <span class="pf-group-desc">매수 구간 유지</span>
+        </div>
+        <div class="ticker-grid" id="pfHoldList"></div>
+      </div>
+
+      <div class="pf-group dropped">
+        <div class="pf-group-head">
+          <span class="pill dropped">이탈 <b id="pfDroppedCount">0</b></span>
+          <span class="pf-group-desc">이번 점검에서 기준 벗어남</span>
+        </div>
+        <div class="ticker-grid" id="pfDroppedList"></div>
+      </div>
+
+      <p class="footnote" id="pfNote"></p>
+    </section>
+
+    <section class="section" id="links" data-nav="links" aria-labelledby="linksTitle">
+      <div class="section-head">
+        <h2 id="linksTitle"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4 4 0 0 1 0-5.7l2-2a4 4 0 0 1 5.7 5.7l-1 1"/><path d="M14 10a4 4 0 0 1 0 5.7l-2 2A4 4 0 0 1 6.3 12l1-1"/></svg> 바로 가기</h2>
+      </div>
+      <div class="link-grid" id="linkGrid"></div>
+    </section>
+
+    <section class="section" id="memo" data-nav="memo" aria-labelledby="memoTitle">
+      <div class="section-head">
+        <h2 id="memoTitle"><svg class="sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h9.5L19 9v10.5H5z"/><path d="M14 4.5V9h4.5"/><path d="M8.5 13h7M8.5 16.5h4.5"/></svg> 빠른 메모</h2>
+        <span class="section-count" id="memoCount"></span>
+      </div>
+
+      <div class="memo-card">
+        <form class="memo-form" id="memoForm" autocomplete="off">
+          <input class="memo-input" id="memoInput" type="text" maxlength="120"
+                 placeholder="할 일이나 메모를 적어 두세요" aria-label="메모 입력" enterkeyhint="done" />
+          <button class="memo-add" id="memoAdd" type="submit" aria-label="메모 추가">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </button>
+        </form>
+
+        <div class="memo-progress" id="memoProgress" hidden>
+          <div class="memo-progress-track"><span class="memo-progress-fill" id="memoProgressFill"></span></div>
+          <span class="memo-progress-text" id="memoProgressText"></span>
+        </div>
+
+        <ul class="memo-list" id="memoList"></ul>
+        <p class="memo-empty" id="memoEmpty">아직 메모가 없어요. 오늘 할 일부터 적어 보세요.</p>
+        <p class="memo-hint">이 기기에만 저장돼요 · 완료 체크와 삭제는 바로 반영됩니다</p>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="footer-line">
+        데이터 갱신 <span id="footerUpdated">–</span>
+      </p>
+      <p class="footer-line small">
+        날씨 <a id="weatherAttr" href="https://developer.apple.com/weatherkit/data-source-attribution/" target="_blank" rel="noopener">Apple Weather</a>
+        · 미세먼지 <a href="https://www.airkorea.or.kr/" target="_blank" rel="noopener">AirKorea · 한국환경공단</a>
+      </p>
+      <p class="footer-line small dim">Jarvis Dashboard · 민수님 전용</p>
+    </footer>
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav" aria-label="빠른 이동">
+    <button type="button" class="nav-item is-active" data-target="briefing">
+      <span class="nav-ico"><svg class="nav-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9z"/></svg></span><span class="nav-label">브리핑</span>
+    </button>
+    <button type="button" class="nav-item" data-target="schedule">
+      <span class="nav-ico"><svg class="nav-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg></span><span class="nav-label">일정</span>
+    </button>
+    <button type="button" class="nav-item" data-target="cheongyak">
+      <span class="nav-ico"><svg class="nav-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.4L12 4l8 6.4V19a1.5 1.5 0 0 1-1.5 1.5H15V14H9v6.5H5.5A1.5 1.5 0 0 1 4 19z"/></svg></span><span class="nav-label">청약</span>
+    </button>
+    <button type="button" class="nav-item" data-target="portfolio">
+      <span class="nav-ico"><svg class="nav-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4v15.5a.5.5 0 0 0 .5.5H20"/><path d="M7.5 15.5l3.8-4.6 3 2.6 4.7-6"/></svg></span><span class="nav-label">종목</span>
+    </button>
+    <button type="button" class="nav-item" data-target="memo">
+      <span class="nav-ico"><svg class="nav-glyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h9.5L19 9v10.5H5z"/><path d="M14 4.5V9h4.5"/><path d="M8.5 13h7M8.5 16.5h4.5"/></svg></span><span class="nav-label">메모</span>
+    </button>
+  </nav>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="banner" id="banner" hidden></div>
+</div>
+
+<noscript>
+  <p style="padding:24px;color:#e6edf7;font-family:sans-serif">
+    자비스 대시보드를 보려면 브라우저에서 JavaScript를 켜 주세요.
+  </p>
+</noscript>
+
+<script src="./app.js"></script>
+</body>
+</html>

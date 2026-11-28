@@ -1,0 +1,197 @@
+{
+  "updatedAt": "2026-11-28 15:35 KST",
+  "owner": {
+    "name": "민수",
+    "place": "평택 고덕"
+  },
+  "weather": {
+    "place": "평택 고덕",
+    "condition": "windy",
+    "label": "강풍",
+    "temperature": 7,
+    "feelsLike": -1,
+    "high": 10,
+    "low": 2,
+    "tomorrowLow": -2,
+    "rainChance": 54,
+    "air": "좋음",
+    "airDetail": "PM10 좋음 · PM2.5 좋음",
+    "note": "오후 3시 기준 · 바람 25km/h 북서풍",
+    "attribution": "Apple Weather",
+    "attributionUrl": "https://developer.apple.com/weatherkit/data-source-attribution/"
+  },
+  "briefing": {
+    "headline": "바람이 강한 하루, 발표와 접수가 몰린 한 주예요",
+    "lines": [
+      "강동한강 디에트르 59B 발표가 11/30 08:00, 중앙하이츠 원종역 63H 발표가 12/01 08:00이에요.",
+      "12/01 09:00 소사 휴먼빌·고양 한신더휴 1순위 접수 — 주택형은 당일 정해요.",
+      "스마트건설교육원 기본교육A 집체가 12/04 09:30, 진도 15% → 90%까지 올려야 해요.",
+      "포트폴리오는 유지 4 · 이탈 3, 신규 진입은 없어요(주말, 새 세션 없음)."
+    ]
+  },
+  "schedule": [
+    {
+      "date": "2026-11-29",
+      "time": null,
+      "title": "민수_드럼",
+      "tag": "개인",
+      "type": "personal"
+    },
+    {
+      "date": "2026-11-30",
+      "time": "08:00",
+      "title": "강동한강 디에트르 59B 당첨자 발표",
+      "tag": "발표",
+      "type": "cheongyak"
+    },
+    {
+      "date": "2026-11-30",
+      "time": "18:30",
+      "title": "고덕숲가정의학과의원",
+      "tag": "병원",
+      "type": "health"
+    },
+    {
+      "date": "2026-11-30",
+      "time": null,
+      "title": "코스트코 캐나다 · DL이앤씨 지원 마감",
+      "tag": "마감",
+      "type": "career"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "08:00",
+      "title": "중앙하이츠 원종역 63H 당첨자 발표",
+      "tag": "발표",
+      "type": "cheongyak"
+    },
+    {
+      "date": "2026-12-01",
+      "time": "09:00",
+      "title": "소사 휴먼빌 · 고양 한신더휴 1순위 접수",
+      "tag": "접수",
+      "type": "cheongyak"
+    },
+    {
+      "date": "2026-12-04",
+      "time": "09:30",
+      "title": "스마트건설교육원 기본교육A 집체 (용산)",
+      "tag": "교육",
+      "type": "education",
+      "note": "진도 15% → 90% · 과제 제출 필요"
+    }
+  ],
+  "cheongyak": {
+    "summary": {
+      "activeCount": 35,
+      "regionCount": 12,
+      "label": "청약딱 활성 공고"
+    },
+    "waiting": [
+      {
+        "name": "강동한강 디에트르 59B",
+        "meta": "임의공급 · 59B",
+        "date": "2026-11-30",
+        "time": "08:00",
+        "label": "당첨자 발표"
+      },
+      {
+        "name": "중앙하이츠 원종역 63H",
+        "meta": "임의공급 · 63H",
+        "date": "2026-12-01",
+        "time": "08:00",
+        "label": "당첨자 발표"
+      }
+    ],
+    "upcoming": [
+      {
+        "name": "소사 휴먼빌",
+        "meta": "부천 소사본동 · 경기 비규제 1주택자 25%",
+        "date": "2026-12-01",
+        "time": "09:00",
+        "label": "1순위 접수",
+        "note": "59·84㎡ · 재당첨 제한 없음"
+      },
+      {
+        "name": "고양 한신더휴 퍼스트원",
+        "meta": "고양 행신동 · 경기 비규제 1주택자 25%",
+        "date": "2026-12-01",
+        "time": "09:00",
+        "label": "1순위 접수",
+        "note": "59·71·84㎡ · 재당첨 제한 없음"
+      }
+    ],
+    "link": "https://sis00337.github.io/cheongyak-ddak/"
+  },
+  "portfolio": {
+    "asOf": "2026-11-28 10:45 KST",
+    "basis": "2026-11-27 종가 기준 · 미국 반나절장, 국내 휴장",
+    "newEntries": 0,
+    "hold": [
+      {
+        "symbol": "NVDA",
+        "name": "엔비디아",
+        "reason": "가치 +61.1% · 낙폭 -37.1%"
+      },
+      {
+        "symbol": "GOOGL",
+        "name": "알파벳",
+        "reason": "가치 +43.7% · 낙폭 -31.7%"
+      },
+      {
+        "symbol": "AXP",
+        "name": "아메리칸 익스프레스",
+        "reason": "가치 +15.0% · 200일선 -1.8% · 낙폭 -17.8%"
+      },
+      {
+        "symbol": "396690",
+        "name": "미래에셋글로벌리츠",
+        "reason": "RSI 33.0 · 낙폭 -73.8%"
+      }
+    ],
+    "dropped": [
+      {
+        "symbol": "AMZN",
+        "name": "아마존",
+        "reason": "200일선 +3.3%로 밴드 이탈"
+      },
+      {
+        "symbol": "210780",
+        "name": "TIGER 코스피고배당",
+        "reason": "RSI 38.1 (35 초과)"
+      },
+      {
+        "symbol": "411060",
+        "name": "ACE KRX금현물",
+        "reason": "RSI 36.8 (35 초과)"
+      }
+    ],
+    "note": "기준 4개 중 2개 이상 충족 시 진입 · 매수·매도 지시가 아닌 수치 알림"
+  },
+  "links": [
+    {
+      "name": "청약딱",
+      "desc": "내 조건 청약 공고",
+      "url": "https://sis00337.github.io/cheongyak-ddak/",
+      "icon": "home"
+    },
+    {
+      "name": "스마트건설교육원",
+      "desc": "기본교육A 진도 확인",
+      "url": "https://www.isce.or.kr",
+      "icon": "book"
+    },
+    {
+      "name": "툴픽 블로그",
+      "desc": "ToolPick 발행",
+      "url": "https://toolpicklab.tistory.com",
+      "icon": "pen"
+    },
+    {
+      "name": "네이버페이 혜택",
+      "desc": "포인트 적립",
+      "url": "https://point.pay.naver.com",
+      "icon": "coin"
+    }
+  ]
+}
